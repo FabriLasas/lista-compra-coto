@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-bg: 250 249 247;
+    --c-surface: 255 255 255;
+    --c-surface2: 245 243 240;
+    --c-line: 230 226 221;
+    --c-ink: 26 24 22;
+    --c-muted: 122 115 108;
+    --c-accent: 198 24 47;
+    --c-on-accent: 255 255 255;
+    --c-ok: 17 122 88;
+    --c-warn: 181 96 8;
+    --c-promo: 138 61 191;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    --c-bg: 17 17 16;
+    --c-surface: 28 28 26;
+    --c-surface2: 39 38 36;
+    --c-line: 56 54 51;
+    --c-ink: 244 242 239;
+    --c-muted: 154 148 141;
+    --c-accent: 240 78 96;
+    --c-on-accent: 26 10 12;
+    --c-ok: 61 189 145;
+    --c-warn: 226 150 48;
+    --c-promo: 187 134 235;
+    color-scheme: dark;
+  }
+
+  html, body { height: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    margin: 0;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  * { -webkit-touch-callout: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
+
+  /* El WebView agrega su propia cruz de "limpiar" en los type=search y queda
+     duplicada con la nuestra. */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-xl2 shadow-card; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold
+           transition active:scale-[.97] disabled:opacity-40 disabled:active:scale-100 select-none;
+  }
+  .btn-accent { @apply btn bg-accent text-onAccent shadow-card; }
+  .btn-ghost  { @apply btn bg-surface2 text-ink border border-line; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none;
+  }
+  .skeleton { @apply relative overflow-hidden bg-surface2 rounded-lg; }
+  .skeleton::after {
+    content: ''; @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgb(var(--c-ink) / 0.06), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* Entrada de pantalla. Solo anima la que entra: la que sale se va de una,
+     asi no hay dos vistas superpuestas peleandose el layout. */
+  .page-in { animation: page-in .3s cubic-bezier(.22, 1, .36, 1) both; }
+  .page-in-push { animation: page-push .32s cubic-bezier(.22, 1, .36, 1) both; }
+
+  /* Aparicion escalonada de listas: se pasa el retraso por style. */
+  .rise { animation: page-in .34s cubic-bezier(.22, 1, .36, 1) both; }
+
+  /* Late cuando cambia un importe. */
+  .flash { animation: flash .6s ease-out; }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes page-push {
+  from { opacity: 0; transform: translateX(26px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes flash {
+  0%   { background-color: rgb(var(--c-ok) / .18); }
+  100% { background-color: transparent; }
+}
+
+@layer components {
+  .hidden-placeholder { display: none; }
+}
+
+/* scrollbars */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

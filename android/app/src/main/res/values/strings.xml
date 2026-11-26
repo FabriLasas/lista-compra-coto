@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lista COTO</string>
+    <string name="title_activity_main">Lista COTO</string>
+    <string name="package_name">ar.com.fabrizio.listacompracoto</string>
+    <string name="custom_url_scheme">ar.com.fabrizio.listacompracoto</string>
+</resources>
